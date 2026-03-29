@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+import { RouterLink } from 'vue-router'
 import { products } from '../data/products'
 
 const active = ref('数码')
@@ -37,13 +38,18 @@ const list = computed(() => {
       <div class="main">
         <p class="tip">当前：{{ active }}</p>
         <div class="grid">
-          <article v-for="p in list" :key="p.id" class="card">
+          <RouterLink
+            v-for="p in list"
+            :key="p.id"
+            :to="{ name: 'product', params: { id: p.id } }"
+            class="card"
+          >
             <img :src="p.image" :alt="p.title" loading="lazy" width="200" height="200" />
             <div class="meta">
               <span class="t">{{ p.title }}</span>
               <span class="p">¥{{ p.price }}</span>
             </div>
-          </article>
+          </RouterLink>
         </div>
       </div>
     </div>
@@ -111,9 +117,13 @@ const list = computed(() => {
 }
 
 .card {
+  display: block;
   border-radius: 10px;
   overflow: hidden;
   background: var(--bg-page);
+  text-decoration: none;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .card img {

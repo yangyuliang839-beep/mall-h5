@@ -13,6 +13,7 @@ const tabs = [
 ]
 
 const activeTab = computed(() => (route.meta.tab as string) || 'home')
+const showTabBar = computed(() => !route.meta.hideTab)
 
 function go(path: string) {
   if (route.path !== path) router.push(path)
@@ -20,11 +21,11 @@ function go(path: string) {
 </script>
 
 <template>
-  <div class="app-shell">
+  <div class="app-shell" :class="{ 'no-tab': !showTabBar }">
     <main class="app-main">
       <RouterView />
     </main>
-    <nav class="tab-bar" aria-label="主导航">
+    <nav v-if="showTabBar" class="tab-bar" aria-label="主导航">
       <button
         v-for="t in tabs"
         :key="t.name"
@@ -65,6 +66,10 @@ function go(path: string) {
   flex-direction: column;
   min-height: 100dvh;
   padding-bottom: calc(56px + var(--safe-bottom));
+}
+
+.app-shell.no-tab {
+  padding-bottom: 0;
 }
 
 .app-main {

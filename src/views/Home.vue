@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from 'vue'
+import { RouterLink } from 'vue-router'
 import { banners, categories, products } from '../data/products'
 
 const currentBanner = ref(0)
@@ -72,10 +73,15 @@ function setBanner(i: number) {
         <span class="flash-more">更多</span>
       </div>
       <div class="flash-list">
-        <div v-for="p in products.slice(0, 3)" :key="p.id" class="flash-item">
+        <RouterLink
+          v-for="p in products.slice(0, 3)"
+          :key="p.id"
+          :to="{ name: 'product', params: { id: p.id } }"
+          class="flash-item"
+        >
           <img :src="p.image" :alt="p.title" loading="lazy" width="120" height="120" />
           <div class="flash-price">¥{{ p.price }}</div>
-        </div>
+        </RouterLink>
       </div>
     </section>
 
@@ -85,7 +91,12 @@ function setBanner(i: number) {
     </section>
 
     <div class="product-grid">
-      <article v-for="p in products" :key="p.id" class="product-card">
+      <RouterLink
+        v-for="p in products"
+        :key="p.id"
+        :to="{ name: 'product', params: { id: p.id } }"
+        class="product-card"
+      >
         <div class="thumb">
           <img :src="p.image" :alt="p.title" loading="lazy" width="400" height="400" />
           <span v-if="p.tag" class="tag">{{ p.tag }}</span>
@@ -98,7 +109,7 @@ function setBanner(i: number) {
             <span v-if="p.originPrice" class="origin">¥{{ p.originPrice }}</span>
           </div>
         </div>
-      </article>
+      </RouterLink>
     </div>
 
     <p class="end-tip">— 已经到底啦 —</p>
@@ -302,6 +313,9 @@ function setBanner(i: number) {
   border-radius: 10px;
   overflow: hidden;
   background: var(--bg-page);
+  text-decoration: none;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .flash-item img {
@@ -344,10 +358,14 @@ function setBanner(i: number) {
 }
 
 .product-card {
+  display: block;
   background: var(--bg-card);
   border-radius: var(--radius);
   overflow: hidden;
   box-shadow: 0 2px 16px rgba(15, 23, 42, 0.06);
+  text-decoration: none;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .thumb {
